@@ -328,9 +328,9 @@ with st.sidebar:
     st.info(f"👤 {st.session_state.username} ({st.session_state.role})")
 
     embedder_label = {
-        "sentence": "Sentence-Transformers (MiniLM)",
-        "tfidf": "TF-IDF (Offline)",
-        "openai": "OpenAI text-embedding-3-small",
+        "sentence": "all-MiniLM-L6-v2",
+        "tfidf": "Hybrid TF-IDF",
+        "openai": "text-embedding-3-small",
     }.get(classifier.embedder_backend, classifier.embedder_backend)
 
     st.caption("Embedding Backend")
@@ -712,17 +712,34 @@ elif page == "🛠️ Admin":
 
             st.divider()
             p1, p2 = st.columns(2)
+            pie_colors = ["#3b82f6", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#06b6d4"]
             with p1:
                 st.subheader("🥧 Category Distribution")
                 fig, ax = plt.subplots()
-                ax.pie(category_counter.values(), labels=category_counter.keys(), autopct="%1.1f%%")
+                fig.patch.set_alpha(0.0)
+                ax.set_facecolor("none")
+                ax.pie(
+                    category_counter.values(),
+                    labels=category_counter.keys(),
+                    autopct="%1.1f%%",
+                    colors=pie_colors[: len(category_counter)],
+                    textprops={"color": "#e2e8f0", "fontsize": 10},
+                )
                 st.pyplot(fig)
                 plt.close(fig)
 
             with p2:
                 st.subheader("🥧 Priority Distribution")
                 fig2, ax2 = plt.subplots()
-                ax2.pie(priority_counter.values(), labels=priority_counter.keys(), autopct="%1.1f%%")
+                fig2.patch.set_alpha(0.0)
+                ax2.set_facecolor("none")
+                ax2.pie(
+                    priority_counter.values(),
+                    labels=priority_counter.keys(),
+                    autopct="%1.1f%%",
+                    colors=pie_colors[: len(priority_counter)],
+                    textprops={"color": "#e2e8f0", "fontsize": 10},
+                )
                 st.pyplot(fig2)
                 plt.close(fig2)
 

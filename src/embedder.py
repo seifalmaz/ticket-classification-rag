@@ -17,11 +17,19 @@ from __future__ import annotations
 
 import os
 import pickle
+from functools import lru_cache
 from typing import Iterable, Sequence
 
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.pipeline import FeatureUnion
+
+
+@lru_cache(maxsize=2)
+def _load_sentence_transformer(model_name: str):
+    from sentence_transformers import SentenceTransformer
+
+    return SentenceTransformer(model_name)
 
 
 class TFIDFEmbedder:
@@ -80,10 +88,8 @@ class SentenceTransformerEmbedder:
     """Local semantic embedder using Sentence Transformers (384-dim vectors)."""
 
     def __init__(self, model_name: str = "sentence-transformers/all-MiniLM-L6-v2"):
-        from sentence_transformers import SentenceTransformer
-
         self.model_name = model_name
-        self.model = SentenceTransformer(model_name)
+        self.model = _load_sentence_transformer(model_name)
         self._fitted = True
 
     def fit(self, texts: Iterable[str]) -> "SentenceTransformerEmbedder":

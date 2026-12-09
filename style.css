@@ -111,28 +111,34 @@ h1 {
 
 }
 
-div[data-testid="stMetric"]{
-    background:#1f2937;
-    border:1px solid #374151;
-    border-radius:12px;
-    padding:12px;
-    text-align:center;
-    min-height:100px;
+div[data-testid="stMetric"] {
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-align: center;
+    min-height: 92px;
 }
 
-div[data-testid="stMetricLabel"]{
-    font-size:13px !important;
-    color:#9ca3af !important;
-    font-weight:600;
+div[data-testid="stMetricLabel"],
+div[data-testid="stMetricLabel"] * {
+    font-size: 13px !important;
+    color: #cbd5e1 !important;
+    font-weight: 600 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
 }
 
-div[data-testid="stMetricValue"]{
-    font-size:22px !important;
-    font-weight:700 !important;
-    color:white !important;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
+div[data-testid="stMetricValue"],
+div[data-testid="stMetricValue"] * {
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    color: #f8fafc !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
 }
 
 /* =========================

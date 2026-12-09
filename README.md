@@ -189,12 +189,13 @@ python -m unittest discover -s tests -v
 
 ### Offline Benchmark (5-Fold Stratified CV on `data/historical_tickets.csv`, `top_k=5`)
 
-| Offline Embedder Variant | Accuracy | Macro F1 |
-|---|---|---|
-| Baseline Word TF-IDF (stopword-filtered) | 54.00% | 51.55% |
-| **Optimized Hybrid Word + Char-WB TF-IDF** | **68.00%** | **67.27%** |
+| Embedder Backend | Vector Store | Accuracy | Macro F1 | Mean Top-1 Sim |
+|---|---|---|---|---|
+| Baseline Word TF-IDF (stopword-filtered) | FAISS / NumPy | 54.00% | 51.55% | 0.255 |
+| Optimized Hybrid Word + Char-WB TF-IDF | FAISS / NumPy | 68.00% | 67.27% | 0.285 |
+| **Sentence-Transformers (`all-MiniLM-L6-v2`)** | **FAISS (`IndexFlatIP`)** | **76.00%** | **74.55%** | **0.427** |
 
-> For semantic paraphrasing beyond lexical overlap, use `--embedder sentence` (`all-MiniLM-L6-v2`) or `--embedder openai` (`text-embedding-3-small`).
+> All benchmarks run 100% offline with leakage-free per-fold index building (`python main.py evaluate --embedder sentence --folds 5`). Optional OpenAI `text-embedding-3-small` + `gpt-4o-mini` reasoning is also supported via `.env`.
 
 ---
 
