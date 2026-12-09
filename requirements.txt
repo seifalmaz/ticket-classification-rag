@@ -1,0 +1,20 @@
+# Core RAG & Machine Learning
+scikit-learn>=1.3.0
+faiss-cpu>=1.7.4
+pandas>=2.0.0
+numpy>=1.24.0
+python-dotenv>=1.0.0
+
+# Semantic Embeddings, NLP & Explainable AI
+sentence-transformers>=2.2.2
+transformers>=4.36.0
+torch>=2.1.0
+keybert>=0.8.0
+
+# Web Application & Visualization
+streamlit>=1.32.0
+matplotlib>=3.8.0
+
+# Optional LLM Providers
+openai>=1.12.0
+google-genai>=0.5.0
