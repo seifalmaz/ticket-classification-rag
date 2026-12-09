@@ -236,6 +236,26 @@ class TestRAGClassifierAndEvaluation(unittest.TestCase):
         self.assertGreaterEqual(metrics["accuracy"], 0.60)
         self.assertEqual(len(metrics["labels"]), 5)
 
+    def test_multi_class_ticket_batch_persistence(self):
+        sample_tickets = [
+            "I was charged twice for my subscription this month, please refund",
+            "The app keeps crashing with a 500 server error when uploading files",
+            "I forgot my password and two factor authentication code is not arriving",
+            "Please add support for exporting reports to CSV and dark mode",
+            "What are your customer support office hours and pricing plans?",
+        ]
+        results = self.clf.classify_batch(sample_tickets, include_enrichment=True)
+        predicted_categories = {r["category"] for r in results}
+        self.assertGreaterEqual(len(predicted_categories), 4)
+
+        for text, res in zip(sample_tickets, results):
+            res["assigned_to"] = database.assign_employee(res["department"])
+            database.save_ticket("multi_user", res, text)
+
+        history = database.load_history("multi_user")
+        self.assertEqual(len(history), 5)
+        self.assertGreaterEqual(len({h["category"] for h in history}), 4)
+
 
 if __name__ == "__main__":
     unittest.main()
